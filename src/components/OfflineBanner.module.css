@@ -1,0 +1,23 @@
+.banner {
+  position: fixed;
+  top: var(--header-height);
+  left: 0; right: 0;
+  z-index: 99;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: fadeIn 0.25s ease both;
+}
+
+.offline {
+  background: #fef3c7;
+  color: #92400e;
+  border-bottom: 1px solid #fcd34d;
+}
+
+.online {
+  background: #dcfce7;
+  color: #15803d;
+  border-bottom: 1px solid #86efac;
+}

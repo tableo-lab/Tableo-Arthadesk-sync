@@ -1,0 +1,287 @@
+.page { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ─── Welcome Row ───────────────────────────────────────────────────── */
+.welcomeRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.greeting {
+  font-size: 1.75rem;
+  color: #1c1917;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.restaurantHL { color: #f97316; }
+
+.dateStr {
+  font-size: 0.85rem;
+  color: #78716c;
+}
+
+.syncTime { color: #a8a29e; }
+
+.refreshBtn {
+  width: 40px; height: 40px;
+  background: white;
+  border: 1.5px solid #e7e5e4;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #78716c;
+}
+
+.refreshBtn:hover:not(:disabled) {
+  border-color: #f97316;
+  color: #f97316;
+  background: #fff7ed;
+}
+
+.refreshBtn:disabled { opacity: 0.4; }
+.refreshBtn.spinning { animation: spin 0.8s linear infinite; }
+
+/* ─── Action Buttons Row ────────────────────────────────────────────── */
+.actionRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.actionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1.25rem 1.25rem 1.25rem;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  text-align: left;
+  font-family: var(--font-body);
+  position: relative;
+  overflow: hidden;
+}
+
+.actionBtn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  opacity: 0.1;
+  transition: transform 0.3s;
+}
+
+.actionBtn:hover {
+  transform: translateY(-3px);
+}
+
+.actionBtn:hover::after {
+  transform: scale(1.5);
+}
+
+.actionBtn:active { transform: translateY(-1px); }
+
+/* Primary — orange gradient */
+.actionBtnPrimary {
+  background: linear-gradient(135deg, #f97316, #ea6c0a);
+  box-shadow: 0 4px 16px rgba(249,115,22,0.35);
+  color: white;
+}
+
+.actionBtnPrimary::after { background: white; bottom: -20px; right: -20px; }
+
+.actionBtnPrimary:hover {
+  box-shadow: 0 8px 24px rgba(249,115,22,0.45);
+}
+
+/* Secondary — dark */
+.actionBtnSecondary {
+  background: linear-gradient(135deg, #292524, #1c1917);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  color: white;
+}
+
+.actionBtnSecondary::after { background: white; bottom: -20px; right: -20px; }
+
+.actionBtnSecondary:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.actionBtnSecondary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Tertiary — outlined orange */
+.actionBtnTertiary {
+  background: white;
+  border: 2px solid #fed7aa;
+  color: #1c1917;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.actionBtnTertiary:hover {
+  border-color: #f97316;
+  background: #fff7ed;
+  box-shadow: 0 6px 18px rgba(249,115,22,0.15);
+}
+
+.actionIcon {
+  font-size: 1.75rem;
+  margin-bottom: 0.375rem;
+  line-height: 1;
+}
+
+.actionLabel {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.actionDesc {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+/* ─── Stats Row ─────────────────────────────────────────────────────── */
+.statsRow {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e7e5e4;
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  overflow-x: auto;
+  animation: fadeIn 0.3s ease;
+  gap: 0;
+}
+
+.statBox { flex: 1; min-width: 90px; text-align: center; }
+
+.statNum {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1c1917;
+  line-height: 1.1;
+}
+
+.statNumOrange { color: #f97316; font-size: 1.2rem; }
+
+.statLbl {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #a8a29e;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 3px;
+}
+
+.statDivider {
+  width: 1px; height: 36px;
+  background: #e7e5e4;
+  flex-shrink: 0;
+  margin: 0 1rem;
+}
+
+.staleTag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #d97706;
+  background: #fef3c7;
+  padding: 0.25rem 0.625rem;
+  border-radius: 99px;
+  border: 1px solid #fcd34d;
+}
+
+/* ─── Section Head ──────────────────────────────────────────────────── */
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #1c1917;
+}
+
+.tableBadge {
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  color: #f97316;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.625rem;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── Grid ──────────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+/* ─── Empty State ───────────────────────────────────────────────────── */
+.empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.emptyIcon    { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+.emptyTitle   { font-size: 1.4rem; color: #1c1917; margin-bottom: 0.5rem; }
+.emptyText    { color: #78716c; margin-bottom: 1.5rem; max-width: 300px; margin-inline: auto; font-size: 0.9rem; line-height: 1.6; }
+
+.emptyRefreshBtn {
+  background: #f97316;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.15s;
+}
+
+.emptyRefreshBtn:hover { background: #ea6c0a; }
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .actionRow    { grid-template-columns: 1fr 1fr; }
+  .actionRow > :last-child { grid-column: 1 / -1; }
+  .greeting     { font-size: 1.35rem; }
+  .grid         { grid-template-columns: 1fr; }
+  .statsRow     { padding: 0.875rem 1rem; }
+}
+
+@media (max-width: 380px) {
+  .actionRow { grid-template-columns: 1fr; }
+  .actionRow > :last-child { grid-column: unset; }
+}
+
+.connectingBadge {
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  color: #0369a1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.625rem;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,71 @@
+.banner {
+  position: fixed;
+  bottom: 72px; /* above mobile nav */
+  left: 1rem;
+  right: 1rem;
+  z-index: 200;
+  animation: slideInRight 0.3s ease both;
+}
+
+@media (min-width: 769px) {
+  .banner { bottom: 1.5rem; left: auto; right: 1.5rem; max-width: 360px; }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-text);
+  color: white;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.icon { font-size: 1.5rem; flex-shrink: 0; }
+
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.text strong { font-weight: 700; }
+.text span   { opacity: 0.7; font-size: 0.78rem; }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.installBtn {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: var(--font-body);
+}
+
+.installBtn:hover    { background: var(--color-primary-dark); }
+.installBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.dismissBtn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.15s;
+}
+
+.dismissBtn:hover { color: white; }
